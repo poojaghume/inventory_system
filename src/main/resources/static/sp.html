@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sales & Purchases</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f9f9f9; 
+            padding: 20px; 
+            display: flex;           
+            gap: 40px;              
+            justify-content: center; 
+            align-items: flex-start; 
+        }
+        h2 {
+            width: 100%;            
+            text-align: center;     
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .form-box {
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px;
+            width: 400px; 
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        input, button {
+            width: 100%; 
+            padding: 10px; 
+            margin: 8px 0;
+            border-radius: 6px; 
+            border: 1px solid #ccc;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button { 
+            background: #8e44ad; 
+            color: white; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover { 
+            background: #6c3483; 
+        }
+    </style>
+</head>
+<body>
+    <!-- Sales Form -->
+    <div>
+        <h2>Sales Entry</h2>
+        <div class="form-box">
+            <form action="/sales/add" method="POST">
+                <input type="date" name="dateOfSale" placeholder="Date of Sale" required>
+                <input type="text" name="itemName" placeholder="Item Name" required>
+                <input type="number" name="quantitySold" placeholder="Quantity Sold" required>
+                <input type="text" name="customerName" placeholder="Customer Name (optional)">
+                <button type="submit">Record Sale</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Purchases Form -->
+    <div>
+        <h2>Purchase Entry</h2>
+        <div class="form-box">
+            <form action="/purchases/add" method="POST">
+                <input type="date" name="dateOfPurchase" placeholder="Date of Purchase" required>
+                <input type="text" name="itemName" placeholder="Item Name" required>
+                <input type="number" name="quantityPurchased" placeholder="Quantity Purchased" required>
+                <input type="text" name="supplierName" placeholder="Supplier Name" required>
+                <button type="submit">Record Purchase</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

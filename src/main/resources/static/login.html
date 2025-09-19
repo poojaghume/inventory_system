@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <style>
+    body
+     { font-family: Arial;
+       background: #f4f4f9; 
+       display: flex; justify-content: center; 
+       align-items: center; 
+       height: 100vh; margin: 0; }
+
+    .container 
+    {
+       background: #fff;
+        padding: 30px; 
+        border-radius: 10px; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+         width: 320px; text-align: center; 
+        }
+    input
+     {
+       width: 90%; padding: 10px; 
+       margin: 10px 0;
+        border: 1px solid #ccc; 
+        border-radius: 5px; 
+      }
+    button 
+    { 
+      width: 100%; padding: 10px;
+       background-color: #4CAF50; border: none; 
+       color: white;
+        font-size: 16px;
+         border-radius: 5px; 
+         cursor: pointer; 
+        }
+    button:hover
+     {
+       background-color: #45a049; 
+      }
+    p
+     { 
+      font-size: 14px; margin-top: 15px;
+     }
+    a 
+    { 
+      color: #4CAF50; text-decoration: none; 
+    }
+    a:hover
+     { 
+      text-decoration: underline;
+     }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form action="/login" method="post">
+      <input type="text" name="username" placeholder="Enter Username" required>
+      <input type="password" name="password" placeholder="Enter Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p>New user? <a href="register.html">Register here</a></p>
+  </div>
+</body>
+</html>

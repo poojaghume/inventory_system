@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Alerts</title>
+<style>
+  /* styles same as your code */
+</style>
+</head>
+<body>
+<h2>System Alerts</h2>
+<div id="alertsContainer">Loading alerts...</div>
+<script>
+async function loadAlerts() {
+    try {
+        let res = await fetch("/api/alerts");
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+        let alerts = await res.json();
+        console.log("✅ Alerts fetched:", alerts);
+
+        let container = document.getElementById("alertsContainer");
+        container.innerHTML = "";
+
+        if (!Array.isArray(alerts) || alerts.length === 0) {
+            container.innerHTML = '<div class="no-alerts">✅ No alerts at the moment.</div>';
+            return;
+        }
+
+        alerts.forEach(a => {
+            let div = document.createElement("div");
+            div.className = "alert " + (a.type === "LOW_STOCK" ? "low-stock" : "expiry");
+            div.innerText = a.message;
+            container.appendChild(div);
+        });
+
+    } catch (err) {
+        console.error("❌ Error loading alerts:", err);
+        document.getElementById("alertsContainer").innerHTML = `
+            <div class="no-alerts">⚠ Could not load alerts. Check console.</div>
+        `;
+    }
+}
+loadAlerts();
+setInterval(loadAlerts, 10000);
+</script>
+</body>
+</html>
